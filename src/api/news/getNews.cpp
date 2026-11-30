@@ -24,7 +24,8 @@ web::WebFuture api::news::getNews(
       "limit",
       fmt::format("{}", limit));
 
-  request.timeout(std::chrono::seconds(15));
+  // Geode 6 wants asp::Duration instead of std::chrono::seconds
+  request.timeout(asp::Duration::fromSecs(15));
 
   return request.get(
       fmt::format("{}/news", API_URL));
