@@ -3,7 +3,16 @@
 #include <optional>
 #include <string>
 
+// level-id-api 2.1.0 may have moved this header, so try the known locations
+#if __has_include(<cvolton.level-id-api/include/EditorIDs.hpp>)
 #include <cvolton.level-id-api/include/EditorIDs.hpp>
+#elif __has_include(<cvolton.level-id-api/EditorIDs.hpp>)
+#include <cvolton.level-id-api/EditorIDs.hpp>
+#elif __has_include(<cvolton.level-id-api/api/EditorIDs.hpp>)
+#include <cvolton.level-id-api/api/EditorIDs.hpp>
+#else
+#error "Could not find EditorIDs.hpp from cvolton.level-id-api"
+#endif
 
 #include <Geode/Geode.hpp>
 #include <Geode/loader/Event.hpp>
