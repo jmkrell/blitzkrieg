@@ -15,7 +15,8 @@ enum class NewsType
   Warning
 };
 
-struct NewsItem
+// Renamed from NewsItem: GD 2.2091 has its own built-in NewsItem class
+struct BlitzNewsItem
 {
   std::string id;
   NewsType type = NewsType::Unknown;
