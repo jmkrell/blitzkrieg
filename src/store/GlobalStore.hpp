@@ -2,7 +2,15 @@
 
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PauseLayer.hpp>
+#if __has_include(<cvolton.level-id-api/include/EditorIDs.hpp>)
 #include <cvolton.level-id-api/include/EditorIDs.hpp>
+#elif __has_include(<cvolton.level-id-api/EditorIDs.hpp>)
+#include <cvolton.level-id-api/EditorIDs.hpp>
+#elif __has_include(<cvolton.level-id-api/api/EditorIDs.hpp>)
+#include <cvolton.level-id-api/api/EditorIDs.hpp>
+#else
+#error "Could not find EditorIDs.hpp from cvolton.level-id-api"
+#endif
 
 #include <filesystem>
 #include <string>
